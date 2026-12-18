@@ -52,46 +52,17 @@ import "common/Common.proto";
 //     StartTime: Date Timestamp
 //     CreateTime: Date Timestamp
 //
+// Name: AsyncProfilerTaskQuery
+// Payload: asyncProfilerTask (AsyncProfilerTaskPayload), not string args.
+//
+// Name: PprofTaskQuery
+// Payload: pprofTask (PprofTaskPayload).
+//
 // Name: EBPFProfilingTaskQuery
-// Args:
-//     TaskId: String
-//     ProcessId: Integer List
-//     TaskUpdateTime: Date timestamp
-//     TriggerType: Enum, value = FIXED_TIME
-//     TargetType: Enum, value = ON_CPU, OFF_CPU or NETWORK
-//     TaskStartTime: Date Timestamp
-//     ExtensionConfigJSON: JSON serialization of NetworkSamplings.
-//         --- NetworkSamplings ---
-//         NetworkSamplings: List
-//             URIRegex: String
-//             MinDuration: Integer
-//             When4xx: Boolean
-//             When5xx: Boolean
-//             Settings: Object
-//                 RequireCompleteRequest: Boolean
-//                 MaxRequestSize: Integer
-//                 RequireCompleteResponse: Boolean
-//                 MaxResponseSize: Integer
-//         ------------------------
-//     FixedTriggerDuration: Long
+// Payload: ebpfProfilingTask (EBPFProfilingTaskPayload).
 //
 // Name: ContinuousProfilingPolicyQuery
-// Args:
-//     ServiceWithPolicyJSON: List JSON serialization of ServiceWithPolicy.
-//         --- ServiceWithPolicy ---
-//         ServiceName: String
-//         UUID: String
-//         Profiling: Multiple profiling configuration. Map
-//             Key: Profiling type. Enum, value = ON_CPU, OFF_CPU, NETWORK
-//             Value: Profiling policies. Map
-//                 Key: Monitoring type. Enum, value = PROCESS_CPU, PROCESS_THREAD_COUNT, SYSTEM_LOAD, HTTP_ERROR_RATE, HTTP_AVG_RESPONSE_TIME
-//                 Value: Policy configuration. Object.
-//                     Threshold: String
-//                     Period(s): Integer
-//                     Count: Integer
-//                     URIList: List<String>
-//                     URIRegex: String
-//         ---------------------------
+// Payload: continuousProfilingPolicy (ContinuousProfilingPolicyPayload).
 //
 // Name: ContinuousProfilingReportTask
 // Args:
@@ -100,12 +71,86 @@ message Command {
     // Use command name to distinguish different data type.
     string command = 1;
     // Data content in command.
-    // The value of content needs to be serialized as string for transmission.
-    //
-    // Basic data type: convert as string.
-    // The list of basic data: multiple data are split by ",".
-    // Complex data: serialize string through json.
+    // String arguments for commands without a typed payload.
     repeated KeyStringValuePair args = 2;
+    AsyncProfilerTaskPayload asyncProfilerTask = 3;
+    EBPFProfilingTaskPayload ebpfProfilingTask = 4;
+    ContinuousProfilingPolicyPayload continuousProfilingPolicy = 5;
+    PprofTaskPayload pprofTask = 6;
+}
+
+message PprofTaskPayload {
+    string serialNumber = 1;
+    string taskId = 2;
+    // A single Go profiler event type.
+    string event = 3;
+    int32 durationMinutes = 4;
+    int64 createTimeMillis = 5;
+    // Sampling rate for block and mutex profiling.
+    int32 dumpPeriod = 6;
+}
+
+message EBPFProfilingTaskPayload {
+    string serialNumber = 1;
+    string taskId = 2;
+    repeated string processIds = 3;
+    int64 taskUpdateTime = 4;
+    string triggerType = 5;
+    string targetType = 6;
+    int64 taskStartTime = 7;
+    optional int64 fixedTriggerDurationSeconds = 8;
+    repeated EBPFNetworkSamplingRule networkSamplings = 9;
+}
+
+message EBPFNetworkSamplingRule {
+    optional string uriRegex = 1;
+    optional int32 minDuration = 2;
+    bool when4xx = 3;
+    bool when5xx = 4;
+    EBPFNetworkCollectSettings settings = 5;
+}
+
+message EBPFNetworkCollectSettings {
+    bool requireCompleteRequest = 1;
+    int32 maxRequestSize = 2;
+    bool requireCompleteResponse = 3;
+    int32 maxResponseSize = 4;
+}
+
+message ContinuousProfilingPolicyPayload {
+    string serialNumber = 1;
+    repeated ContinuousProfilingServicePolicies services = 2;
+}
+
+message ContinuousProfilingServicePolicies {
+    string serviceName = 1;
+    string uuid = 2;
+    repeated ContinuousProfilingTargetPolicy targets = 3;
+}
+
+message ContinuousProfilingTargetPolicy {
+    string targetType = 1;
+    map<string, ContinuousProfilingPolicyItem> checks = 2;
+}
+
+message ContinuousProfilingPolicyItem {
+    string threshold = 1;
+    int32 period = 2;
+    int32 count = 3;
+    repeated string uriList = 4;
+    string uriRegex = 5;
+}
+
+message AsyncProfilerTaskPayload {
+    string serialNumber = 1;
+    string taskId = 2;
+    // Profiling duration in seconds.
+    int32 duration = 3;
+    repeated string events = 4;
+    // Opaque async-profiler native options; events are not embedded in this string.
+    string execArgs = 5;
+    // Task creation time in epoch milliseconds.
+    int64 createTime = 6;
 }
 
 // Transferring multiple Command in agent and OAP.

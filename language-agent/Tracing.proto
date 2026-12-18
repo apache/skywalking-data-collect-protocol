@@ -74,6 +74,9 @@ message SegmentObject {
     // The agent/SDK could optimize or ignore some tracked spans for better performance.
     // In this case, the value should be flagged as TRUE.
     bool isSizeLimited = 6;
+    // Structured native resource. New reporters should populate this instead of encoding
+    // entity scope into the service name.
+    Resource resource = 7;
 }
 
 // Segment reference represents the link between two existing segment.
@@ -104,6 +107,9 @@ message SegmentReference {
     // This plays the important role in the SkyWalking STAM(Streaming Topology Analysis Method)
     // For more details, read https://wu-sheng.github.io/STAM/
     string networkAddressUsedAtPeer = 8;
+    // Stable identity attributes of the parent service. These are propagated separately from its display name so
+    // native analysis can reconstruct the same service identity across a process boundary.
+    repeated KeyStringValuePair parentServiceIdentityAttributes = 9;
 }
 
 // Span represents a execution unit in the system, with duration and many other attributes.

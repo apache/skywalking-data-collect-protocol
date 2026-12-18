@@ -37,6 +37,7 @@ message CLRMetricCollection {
     repeated CLRMetric metrics = 1;
     string service = 2;
     string serviceInstance = 3;
+    Resource resource = 4;
 }
 
 message CLRMetric {

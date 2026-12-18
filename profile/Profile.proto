@@ -26,6 +26,7 @@ option csharp_namespace = "SkyWalking.NetworkProtocol.V3";
 option go_package = "skywalking.apache.org/repo/goapi/collect/language/profile/v3";
 
 import "common/Command.proto";
+import "common/Common.proto";
 
 service ProfileTask {
 
@@ -52,6 +53,7 @@ message ProfileTaskCommandQuery {
 
     // last command timestamp
     int64 lastCommandTime = 3;
+    Resource resource = 4;
 }
 
 // dumped thread snapshot
@@ -81,6 +83,7 @@ message ProfileTaskFinishReport {
 
     // profile task
     string taskId = 3;
+    Resource resource = 4;
 }
 
 // profile for go agent

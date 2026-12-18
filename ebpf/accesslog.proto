@@ -129,6 +129,8 @@ message KubernetesProcessAddress {
     string containerName = 3;
     string processName = 4;
     int32 port = 5;
+    string clusterName = 6;
+    string namespace = 7;
 }
 
 message IPAddress {

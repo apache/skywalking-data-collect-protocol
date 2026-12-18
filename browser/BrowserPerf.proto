@@ -26,6 +26,7 @@ option csharp_namespace = "SkyWalking.NetworkProtocol.V3";
 option go_package = "skywalking.apache.org/repo/goapi/collect/language/agent/v3";
 
 import "common/Command.proto";
+import "common/Common.proto";
 
 // Collect performance raw data from browser.
 service BrowserPerfService {
@@ -88,6 +89,7 @@ message BrowserPerfData {
     int32 firstPackTime = 17;
     // First Meaningful Paint
     int32 fmpTime = 18;
+    Resource resource = 19;
 }
 
 message BrowserErrorLog {
@@ -112,6 +114,7 @@ message BrowserErrorLog {
     string errorUrl = 12;
     // Then the PV with error is only calculated when firstReportedError is true.
     bool firstReportedError = 13;
+    Resource resource = 14;
 }
 
 enum ErrorCategory {
@@ -138,6 +141,7 @@ message BrowserWebVitalsPerfData {
     double cls = 6;
     // Largest Contentful Paint time
     int32 lcpTime = 7;
+    Resource resource = 8;
 }
 
 message BrowserResourcePerfData {
@@ -159,6 +163,7 @@ message BrowserResourcePerfData {
     string protocol = 9;
     // Resource type
     string resourceType = 8;
+    Resource resource = 10;
 }
 
 message BrowserWebInteractionsPerfData {
@@ -172,4 +177,5 @@ message BrowserWebInteractionsPerfData {
     string pagePath = 4;
     // Interaction to Next Paint time
     int32 inpTime = 5;
+    Resource resource = 6;
 }

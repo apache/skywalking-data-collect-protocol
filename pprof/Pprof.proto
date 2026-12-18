@@ -25,6 +25,7 @@ option csharp_namespace = "SkyWalking.NetworkProtocol.V10";
 option go_package = "skywalking.apache.org/repo/goapi/collect/pprof/v10";
 
 import "common/Command.proto";
+import "common/Common.proto";
 
 service PprofTask {
   // collect pprof data to the OAP server.
@@ -65,6 +66,7 @@ message PprofMetaData {
   PprofProfilingStatus type = 4;
   // if type is success then it will be the size of the pprof file, otherwise it will be 0
   int32 contentSize = 5;
+  skywalking.v3.Resource resource = 6;
 }
 
 message PprofTaskCommandQuery {
@@ -74,4 +76,5 @@ message PprofTaskCommandQuery {
 
   // lastCommandTime is the timestamp of the last pprof task received
   int64 lastCommandTime = 3;
+  skywalking.v3.Resource resource = 4;
 }

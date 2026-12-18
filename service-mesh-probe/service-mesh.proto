@@ -77,6 +77,8 @@ message HTTPServiceMeshMetric {
 
     repeated KeyStringValuePair sourceInstanceProperties = 17;
     repeated KeyStringValuePair destInstanceProperties = 18;
+    Resource sourceResource = 19;
+    Resource destResource = 20;
 }
 
 message HTTPServiceMeshMetrics {
@@ -119,6 +121,8 @@ message TCPServiceMeshMetric {
     int64 receivedBytes = 14;
     // The sent data in bytes
     int64 sentBytes = 15;
+    Resource sourceResource = 16;
+    Resource destResource = 17;
 }
 
 message TCPServiceMeshMetrics {

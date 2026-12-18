@@ -48,6 +48,7 @@ message InstanceProperties {
     repeated KeyStringValuePair properties = 3;
     // Instance belong layer name which define in the backend, general is default.
     string layer = 4;
+    Resource resource = 5;
 }
 
 message InstancePingPkg {
@@ -55,4 +56,5 @@ message InstancePingPkg {
     string serviceInstance = 2;
     // Instance belong layer name which define in the backend, general is default.
     string layer = 3;
+    Resource resource = 4;
 }

@@ -25,6 +25,7 @@ option java_package = "org.apache.skywalking.apm.network.language.agent.v3";
 option go_package = "skywalking.apache.org/repo/goapi/collect/language/agent/v3";
 
 import "common/Command.proto";
+import "common/Common.proto";
 
 service MeterReportService {
     // Meter data is reported in a certain period. The agent/SDK should report all collected metrics in this period through one stream.
@@ -89,6 +90,7 @@ message MeterData {
     string serviceInstance = 4;
     // Meter data report time, be set value in the first element in the stream-call.
     int64 timestamp = 5;
+    Resource resource = 6;
 }
 
 message MeterDataCollection {

@@ -74,6 +74,9 @@ message EBPFProcessEntityMetadata {
     string processName = 4;
     // Process labels for aggregate from service
     repeated string labels = 5;
+    // Kubernetes cluster and namespace are identity fields, not part of the service name.
+    string clusterName = 6;
+    string namespace = 7;
 }
 
 // Kubernetes process metadata

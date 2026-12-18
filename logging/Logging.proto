@@ -69,6 +69,7 @@ message LogData {
     // [Optional] Since 9.0.0
     // The layer of the service and servce instance. If absent, the OAP would set `layer`=`ID: 2, NAME: general`
     string layer = 8;
+    Resource resource = 9;
 }
 
 // The content of the log data

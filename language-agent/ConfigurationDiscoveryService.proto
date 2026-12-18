@@ -26,6 +26,7 @@ option csharp_namespace = "SkyWalking.NetworkProtocol.V3";
 option go_package = "skywalking.apache.org/repo/goapi/collect/agent/configuration/v3";
 
 import "common/Command.proto";
+import "common/Common.proto";
 
 // Fetch the latest dynamic configurations of the service.
 service ConfigurationDiscoveryService {
@@ -51,4 +52,5 @@ message ConfigurationSyncRequest {
     // The agent could/is recommended to cache the UUID from the last command, and put it as the next round UUID parameter, 
     // then the OAP only returns the empty Commands if no configuration change happenned.
     string uuid = 2;
+    Resource resource = 3;
 }

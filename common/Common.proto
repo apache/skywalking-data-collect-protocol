@@ -30,6 +30,49 @@ message KeyStringValuePair {
     string value = 2;
 }
 
+// Native SkyWalking resource data. Identity attributes contribute to the entity ID;
+// regular attributes are metadata and may change without changing the entity ID.
+message Resource {
+    ResourceEntity service = 1;
+    ResourceEntity serviceInstance = 2;
+    // Display grouping metadata, independent of service names and identity attributes.
+    // Omit to leave the group unchanged; an explicitly empty value clears it.
+    optional string serviceGroup = 3;
+}
+
+message ResourceEntity {
+    string name = 1;
+    // Identity attributes must be stable for the lifetime of the entity. Keys are unique;
+    // consumers canonicalize by key, so their order does not affect the entity ID.
+    repeated KeyStringValuePair identityAttributes = 2;
+    repeated ResourceAttribute attributes = 3;
+}
+
+message ResourceAttribute {
+    string key = 1;
+    AttributeValue value = 2;
+}
+
+message AttributeValue {
+    oneof value {
+        string stringValue = 1;
+        bool boolValue = 2;
+        int64 intValue = 3;
+        double doubleValue = 4;
+        bytes bytesValue = 5;
+        AttributeArray arrayValue = 6;
+        AttributeObject objectValue = 7;
+    }
+}
+
+message AttributeArray {
+    repeated AttributeValue values = 1;
+}
+
+message AttributeObject {
+    repeated ResourceAttribute attributes = 1;
+}
+
 // since v3.1
 // An extension of KeyStringValuePair represents a kind of metric value for the key.
 message KeyIntValuePair {
